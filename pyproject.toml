@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anomames"
+version = "0.1.0"
+description = "Reproducible anomalib benchmark on BMAD chest X-rays"
+requires-python = ">=3.12,<3.13"
+
+[project.scripts]
+anomames = "anomames.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+

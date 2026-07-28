@@ -1,0 +1,49 @@
+seed: 42
+dataset:
+  root: data/BMAD
+  category: Chest
+  num_workers: 4
+profiles:
+  pilot:
+    train_limit: 512
+    val_limit: 256
+    test_limit: 512
+  full:
+    train_limit: null
+    val_limit: null
+    test_limit: null
+models:
+  fre:
+    train_batch_size: 32
+    eval_batch_size: 32
+    max_epochs: 100
+    pilot_max_epochs: 2
+    image_size: 256
+  patchcore:
+    train_batch_size: 16
+    eval_batch_size: 16
+    image_size: 256
+    coreset_sampling_ratio: 0.1
+    num_neighbors: 9
+  dinomaly:
+    train_batch_size: 8
+    eval_batch_size: 8
+    max_steps:
+      pilot: 200
+      full: 10000
+    image_size: 448
+    crop_size: 392
+    precision: float16
+tiling:
+  tile_size: 512
+  stride: 384
+  coreset_sampling_ratio: 0.01
+  promotion:
+    minimum_aupr_gain: 0.02
+    maximum_auroc_loss: 0.005
+    maximum_projected_hours: 24
+    maximum_peak_vram_gb: 15
+report:
+  bootstrap_samples: 2000
+  confidence: 0.95
+
